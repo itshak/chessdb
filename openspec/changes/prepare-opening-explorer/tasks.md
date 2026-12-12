@@ -12,7 +12,8 @@
 - [ ] Exercise budget boundaries, allocation failure policy, cancellation before/during/after build and page/aggregate, retry, drop and memory accounting.
 
 ## 3. Hosted measurements
-- [ ] Complete ScidVault P27 25K/100K/1M and sparse/dense/selective metadata workloads; retain exact prep, row/working bytes, drop, repeated requests, RSS and break-even.
+- [x] Complete ScidVault P27 scoped diagnostic 25K/100K/1M, sparse/dense/selective metadata; retain actual prep, row capacity, drop, repeated operations, RSS and break-even (48782659958).
+- [ ] Qualify full working-memory admission and owned prepared handle; the scoped row-only diagnostic is not the contract.
 - [ ] Compare A/A2/B unprepared paths on rich and representative scale; reject unexplained regressions.
 - [ ] Qualify equivalent opt-in implementations for PlyByte (postings/native) and CBVault (classic/modern replay), with independent controls and cross-driver parity.
 - [ ] Repeat meaningful improvements on independent hosted runners/CPU models; no adoption without absolute gains and bounded resources.

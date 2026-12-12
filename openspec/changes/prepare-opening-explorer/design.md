@@ -25,3 +25,13 @@ Prototype stores only ExplorerRow (id, ply, next) in checked ascending-ID order.
 ### Qualification
 
 Compare 25K/100K/1M diverse real games, rich authored edge cases, dense root, selective target and selective metadata; match identical snapshot, exact output, selection/target and corpus hashes. Measure cold scoped open, actual build, one count, stats, first and deep ranked pages, changed sort, count-free ID page, repeated requests, drop, retained and peak bytes/RSS, p50/p95, independently rebuilt controls and multiple hosted CPUs. Compute first-request cost and prefix break-even (exclude redundant count when stats.total is already available); compare no-preparation callers against frozen baseline. Report no gain or resource rejection as valid outcome. Verify independent known-answer all IDs, plies, continuation and aggregate counts, missing/tied ranking, terminal/null distinctions, empty/deep pages, mismatched selection/target/cursor/source/generation, cancellation before/during/after build and operations, allocation/resource failure atomicity, portable cursor resumption and no stale results. Include mutation invalidation for mutable PlyByte, native format and legacy coverage for CBVault/ScidVault, and supported platforms. All substantial tests on hosted CI; no external comparator implementation or fixture admission. Preserve current profiles and release boundaries.
+
+### Completed 1M diagnostic (not production qualification)
+
+| Selection | Matches | Build ms | Stats ordinary / prepared ms | First ranked ordinary / prepared ms | Retained row capacity B |
+|---|---:|---:|---|---|---:|
+| Dense root | 1000000 | 4277.750 | 3896.008 / 16.242 | 3880.700 / 6.974 | 16000000 |
+| Sparse opening | 9027 | 4225.760 | 3907.134 / .847 | 3961.445 / .139 | 262144 |
+| Sparse player | 133 | 51.782 | 52.472 / .013 | 51.342 / .010 | 4096 |
+
+Actual median first stats including build: 4293.992/4226.598/51.795 ms. Paired median net savings after stats+first ranked page including build/drop: 3538.974/3640.630/53.026 ms. Count-free ID first page can be faster without prep. 16-byte row capacity; 32 MiB row-only budget, not full resource accounting; whole-process peak RSS reported 116056 KiB, first dense preparation /proc RSS 100516 -> 116144 KiB, allocator reuse obscures later deltas. 7/5/3 paired samples across tiers, warm session, no robust tail/device-cold claim. Need owned handle across read scopes, full retained/working limits, mutable generation tests, independent cross-driver parity and repeated hosted qualification. Unprepared experimental binary rich Elo +2.04% (A2 +.87%), dense -.24%; preserve adverse evidence, do not declare unconditional no regression. No ScidVault production API or dependency integration yet.
